@@ -1,0 +1,53 @@
+{
+    "name": "zislogic/ebay-api-feed",
+    "description": "eBay Sell Feed API client for Laravel, powered by openapi-generator",
+    "type": "library",
+    "license": "MIT",
+    "repositories": [
+        {
+            "type": "path",
+            "url": "../ebay-connector"
+        }
+    ],
+    "require": {
+        "php": "^8.2",
+        "zislogic/ebay-connector": "@dev",
+        "guzzlehttp/guzzle": "^7.0",
+        "ext-json": "*",
+        "ext-zlib": "*"
+    },
+    "suggest": {
+        "ext-zip": "Required to extract XML entries from ZIP result files; without it ZIPs are saved as-is"
+    },
+    "require-dev": {
+        "larastan/larastan": "^3.0",
+        "mockery/mockery": "^1.6",
+        "orchestra/testbench": "^10.0",
+        "phpstan/phpstan": "^2.1",
+        "phpunit/phpunit": "^11.5"
+    },
+    "autoload": {
+        "psr-4": {
+            "Zislogic\\Ebay\\Api\\Feed\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Zislogic\\Ebay\\Api\\Feed\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Zislogic\\Ebay\\Api\\Feed\\EbayFeedServiceProvider"
+            ]
+        }
+    },
+    "scripts": {
+        "test": "vendor/bin/phpunit",
+        "analyse": "vendor/bin/phpstan analyse --memory-limit=512M",
+        "generate": "bash generate.sh"
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true
+}
