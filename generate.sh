@@ -18,7 +18,7 @@ openapi-generator generate \
   -i "$SPEC_URL" \
   -g php \
   -o "$TMP_DIR" \
-  --additional-properties=invokerPackage=Zislogic\\Ebay\\Api\\Feed\\Generated,variableNamingConvention=camelCase,composerPackageName=zislogic/ebay-feed,developerOrganization=Zislogic,srcBasePath=src
+  --additional-properties=invokerPackage=Zislogic\\Ebay\\Api\\Feed\\Generated,variableNamingConvention=camelCase,composerPackageName=zislogic/ebay-api-feed,developerOrganization=Zislogic,srcBasePath=src
 
 cp -r "$TMP_DIR/src/"* "$OUT_DIR/"
 rm -rf "$TMP_DIR"
